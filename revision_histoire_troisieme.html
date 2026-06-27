@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Révision Histoire — Troisième</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg: #f8f7f4;
+      --color-surface: #ffffff;
+      --color-border: #e5e2db;
+      --color-text-primary: #1a1a18;
+      --color-text-secondary: #5a5955;
+      --color-text-muted: #9b9894;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 1.25rem 1.5rem;
+    }
+
+    header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      margin-top: 2px;
+    }
+
+    .wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      background: var(--color-surface);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: #f0ede8;
+      color: var(--color-text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--color-text-primary);
+      color: #ffffff;
+      border-color: var(--color-text-primary);
+    }
+
+    /* CHAPTER */
+    .chapter { display: none; }
+    .chapter.active { display: block; }
+
+    .chapter-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .chapter-header h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .chapter-header .period {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+
+    /* BLOCKS */
+    .block {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.25rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .block-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .block-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .block p {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .block p:last-of-type { margin-bottom: 0; }
+
+    .notions-row {
+      margin-top: 1rem;
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .notions-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .notion {
+      display: inline-block;
+      background: #f0ede8;
+      color: var(--color-text-primary);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* COLOR BADGES per chapter */
+    /* TG – teal */
+    #tg .badge      { background: #d1f5e8; color: #0d6b4e; }
+    #tg .block-icon { background: #d1f5e8; color: #0d6b4e; }
+    /* WW1 – amber */
+    #ww1 .badge      { background: #fde9c0; color: #7c4b0b; }
+    #ww1 .block-icon { background: #fde9c0; color: #7c4b0b; }
+    /* WW2 – red */
+    #ww2 .badge      { background: #fde0de; color: #8c2424; }
+    #ww2 .block-icon { background: #fde0de; color: #8c2424; }
+    /* Nazi/Staline – purple */
+    #nazi .badge      { background: #ece9fd; color: #4a3bb5; }
+    #nazi .block-icon { background: #ece9fd; color: #4a3bb5; }
+    /* GF – blue */
+    #gf .badge      { background: #daedfb; color: #1558a0; }
+    #gf .block-icon { background: #daedfb; color: #1558a0; }
+    /* Vichy – coral */
+    #vichy .badge      { background: #fde6de; color: #8a3418; }
+    #vichy .block-icon { background: #fde6de; color: #8a3418; }
+
+    /* ASK BUTTON */
+    .ask-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.5rem;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      background: var(--color-surface);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .ask-btn::after { content: "↗"; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      header { padding: 1rem; }
+      .wrapper { padding: 1rem 0.75rem 2rem; }
+      .chapter-header h2 { font-size: 18px; }
+      .block { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Révision Histoire — Troisième</h1>
+  <p>6 chapitres · Développements construits · Notions clés</p>
+</header>
+
+<div class="wrapper">
+
+  <nav class="tabs" role="tablist" aria-label="Chapitres">
+    <button class="tab-btn active" role="tab" aria-selected="true"  onclick="show('tg',   this)">Les Trente Glorieuses</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="show('ww1',  this)">1ère Guerre mondiale</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="show('ww2',  this)">2ème Guerre mondiale</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="show('nazi', this)">Nazisme &amp; Stalinisme</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="show('gf',   this)">Guerre froide</button>
+    <button class="tab-btn"        role="tab" aria-selected="false" onclick="show('vichy',this)">Régime de Vichy</button>
+  </nav>
+
+  <!-- ================================================ -->
+  <!-- TRENTE GLORIEUSES -->
+  <!-- ================================================ -->
+  <section class="chapter active" id="tg" role="tabpanel">
+    <div class="chapter-header">
+      <span class="badge">Économie &amp; Société</span>
+      <h2>Les Trente Glorieuses (1945–1973)</h2>
+      <p class="period">France et pays occidentaux — après la Seconde Guerre mondiale</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🏭</span>
+        I. Une croissance économique sans précédent
+      </div>
+      <p>Après la destruction de la guerre, la France connaît une période de reconstruction et de forte croissance. Le PIB augmente en moyenne de 5 % par an. Cette prospérité s'explique par la reconstruction, les progrès techniques (mécanisation, électrification) et l'aide américaine du plan Marshall (1947–1951).</p>
+      <p>La production industrielle se modernise : les usines adoptent le fordisme et le taylorisme, deux méthodes d'organisation du travail qui augmentent considérablement la productivité. L'agriculture se mécanise grâce au tracteur et aux engrais chimiques.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Fordisme</span>
+        <span class="notion">Taylorisme</span>
+        <span class="notion">Plan Marshall</span>
+        <span class="notion">PIB</span>
+        <span class="notion">Productivité</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">👥</span>
+        II. Une société profondément transformée
+      </div>
+      <p>La société française se transforme en profondeur. L'exode rural s'accélère : des millions de paysans quittent les campagnes pour travailler en ville dans les usines et les services. Une nouvelle classe moyenne émerge.</p>
+      <p>Le niveau de vie monte fortement : les Français accèdent aux biens de consommation (réfrigérateur, télévision, voiture, machine à laver). On parle de « société de consommation ». Le baby-boom entraîne une explosion démographique : entre 1945 et 1973, la France gagne plusieurs millions d'habitants.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Exode rural</span>
+        <span class="notion">Baby-boom</span>
+        <span class="notion">Société de consommation</span>
+        <span class="notion">Classe moyenne</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🛡️</span>
+        III. La construction de l'État-providence
+      </div>
+      <p>En 1945, la Sécurité sociale est créée : elle couvre les risques liés à la maladie, la vieillesse et les accidents du travail. Les droits des travailleurs s'améliorent (congés payés généralisés, SMIG). L'État investit massivement dans l'éducation, la santé et le logement.</p>
+      <p>Mais les Trente Glorieuses s'arrêtent brutalement avec le choc pétrolier de 1973 : la hausse du prix du pétrole déclenche une crise économique durable marquée par le chômage et l'inflation.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">État-providence</span>
+        <span class="notion">Sécurité sociale</span>
+        <span class="notion">SMIG</span>
+        <span class="notion">Choc pétrolier 1973</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================ -->
+  <!-- WWI -->
+  <!-- ================================================ -->
+  <section class="chapter" id="ww1" role="tabpanel">
+    <div class="chapter-header">
+      <span class="badge">1914–1918</span>
+      <h2>La Première Guerre mondiale</h2>
+      <p class="period">Un conflit mondial d'une violence inédite</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🔥</span>
+        I. Les causes et le déclenchement du conflit
+      </div>
+      <p>L'Europe de 1914 est un baril de poudre : les rivalités entre grandes puissances (France, Allemagne, Autriche-Hongrie, Russie, Royaume-Uni) s'accumulent depuis des décennies, alimentées par le nationalisme, l'impérialisme colonial et la course aux armements.</p>
+      <p>L'étincelle est l'assassinat de l'archiduc François-Ferdinand d'Autriche à Sarajevo le 28 juin 1914. Le jeu des alliances entraîne toute l'Europe dans la guerre : d'un côté la Triple Entente (France, Royaume-Uni, Russie), de l'autre les Empires centraux (Allemagne, Autriche-Hongrie).</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Nationalisme</span>
+        <span class="notion">Impérialisme</span>
+        <span class="notion">Triple Entente</span>
+        <span class="notion">Empires centraux</span>
+        <span class="notion">Alliance</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">⛏️</span>
+        II. Une guerre de tranchées d'une brutalité sans précédent
+      </div>
+      <p>Après l'échec des plans de guerre rapide, le front se stabilise : les soldats s'enterrent dans des tranchées sur plus de 700 km. La guerre de position s'installe pour quatre ans. Les conditions de vie sont épouvantables : boue, rats, obus, gaz de combat. Les soldats vivent dans la terreur permanente.</p>
+      <p>Les batailles sont d'une violence inouïe. Verdun (1916) fait plus de 700 000 victimes en quelques mois. La Somme (1916) est tout aussi meurtrière. De nouvelles armes font leur apparition : mitrailleuse, gaz chimiques, chars, avions.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Tranchées</span>
+        <span class="notion">Verdun</span>
+        <span class="notion">Gaz de combat</span>
+        <span class="notion">Guerre de position</span>
+        <span class="notion">Poilu</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🌍</span>
+        III. Une guerre totale et ses conséquences
+      </div>
+      <p>C'est la première guerre totale de l'histoire : toute l'économie et la société sont mobilisées pour l'effort de guerre. Les femmes remplacent les hommes dans les usines et les champs. Les civils sont touchés par les bombardements, les réquisitions et les pénuries.</p>
+      <p>En 1918, l'Allemagne s'effondre. L'armistice est signé le 11 novembre 1918. Le traité de Versailles (1919) impose à l'Allemagne des réparations écrasantes et la « clause de culpabilité ». Le bilan est catastrophique : environ 10 millions de soldats morts, des millions de blessés et d'invalides (les « gueules cassées »).</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Guerre totale</span>
+        <span class="notion">Armistice 11 novembre</span>
+        <span class="notion">Traité de Versailles</span>
+        <span class="notion">Gueules cassées</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================ -->
+  <!-- WWII -->
+  <!-- ================================================ -->
+  <section class="chapter" id="ww2" role="tabpanel">
+    <div class="chapter-header">
+      <span class="badge">1939–1945</span>
+      <h2>La Deuxième Guerre mondiale</h2>
+      <p class="period">Le conflit le plus meurtrier de l'histoire de l'humanité</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🔥</span>
+        I. Les origines et le déclenchement
+      </div>
+      <p>Le traité de Versailles (1919) crée en Allemagne un fort sentiment d'humiliation nationale. La crise économique de 1929 plonge le pays dans le chaos, favorisant la montée du nazisme. Hitler, au pouvoir en 1933, remet en cause l'ordre issu de 1918 et adopte une politique expansionniste agressive.</p>
+      <p>Le 1er septembre 1939, l'Allemagne nazie envahit la Pologne. La France et le Royaume-Uni déclarent la guerre à l'Allemagne. En juin 1940, la France s'effondre face à l'attaque allemande en six semaines seulement.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Nazisme</span>
+        <span class="notion">Blitzkrieg</span>
+        <span class="notion">Expansionnisme</span>
+        <span class="notion">Crise de 1929</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🌐</span>
+        II. Une guerre mondiale et totale
+      </div>
+      <p>Le conflit s'étend rapidement au monde entier. En 1941, l'Allemagne envahit l'URSS (opération Barbarossa) et les États-Unis entrent en guerre après l'attaque japonaise de Pearl Harbor. On distingue deux grands théâtres : l'Europe et le Pacifique.</p>
+      <p>C'est une guerre totale : les économies, les sociétés et les civils sont entièrement mobilisés. Les bombardements massifs frappent les populations (Londres, Dresde, Tokyo). Le rationnement et les réquisitions touchent toute la population.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Pearl Harbor</span>
+        <span class="notion">Opération Barbarossa</span>
+        <span class="notion">Guerre totale</span>
+        <span class="notion">Alliés</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">⚠️</span>
+        III. La Shoah et le bilan humain
+      </div>
+      <p>La spécificité absolue de ce conflit est le génocide des Juifs d'Europe : la Shoah. Le régime nazi organise industriellement l'extermination de six millions de Juifs dans des camps de la mort (Auschwitz, Treblinka…). Les Roms, les handicapés, les opposants politiques sont également persécutés.</p>
+      <p>En mai 1945, l'Allemagne capitule, suivie du Japon en septembre 1945 après les bombes atomiques sur Hiroshima et Nagasaki. Le bilan est le plus lourd de l'histoire : environ 60 millions de morts, dont une majorité de civils.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Shoah</span>
+        <span class="notion">Génocide</span>
+        <span class="notion">Camps d'extermination</span>
+        <span class="notion">Bombe atomique</span>
+        <span class="notion">Capitulation</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================ -->
+  <!-- NAZISME & STALINISME -->
+  <!-- ================================================ -->
+  <section class="chapter" id="nazi" role="tabpanel">
+    <div class="chapter-header">
+      <span class="badge">Régimes totalitaires</span>
+      <h2>L'Allemagne nazie et l'URSS de Staline</h2>
+      <p class="period">Deux régimes totalitaires aux idéologies opposées</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🏛️</span>
+        I. Deux régimes totalitaires : points communs
+      </div>
+      <p>Malgré leurs idéologies opposées (le nazisme est à l'extrême droite, le stalinisme à l'extrême gauche), ces deux régimes partagent les caractéristiques du totalitarisme : un parti unique tout-puissant, un chef charismatique adoré (Hitler, Staline), une idéologie officielle imposée à tous et une violence d'État systématique contre les opposants.</p>
+      <p>La propagande est omniprésente : affiches, radio, cinéma, école. La terreur est l'instrument de contrôle social : Gestapo en Allemagne, NKVD (police politique) en URSS. Les opposants finissent dans les camps (lagersou goulags).</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Totalitarisme</span>
+        <span class="notion">Parti unique</span>
+        <span class="notion">Propagande</span>
+        <span class="notion">Terreur</span>
+        <span class="notion">Goulag</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🇩🇪</span>
+        II. L'Allemagne nazie (1933–1945)
+      </div>
+      <p>Hitler prend le pouvoir en janvier 1933 et met en place rapidement une dictature : les partis politiques sont interdits, la presse est contrôlée, les opposants emprisonnés. L'idéologie nazie repose sur le racisme et l'antisémitisme : les Juifs sont progressivement exclus de la société (lois de Nuremberg, 1935), puis exterminés.</p>
+      <p>La politique étrangère est agressive et expansionniste : remilitarisation, annexions (Autriche, Tchécoslovaquie) puis déclenchement de la Seconde Guerre mondiale. L'économie est entièrement soumise aux besoins de l'État et de la guerre (réarmement massif).</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Antisémitisme</span>
+        <span class="notion">Lois de Nuremberg</span>
+        <span class="notion">Gestapo</span>
+        <span class="notion">Lebensraum</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">⚒️</span>
+        III. L'URSS de Staline (1924–1953)
+      </div>
+      <p>À la mort de Lénine (1924), Staline s'impose au pouvoir après une lutte interne. Il collectivise l'agriculture de force (kolkhozes) et lance les plans quinquennaux pour industrialiser rapidement l'URSS. Ces politiques provoquent des famines catastrophiques (Holodomor en Ukraine, 1932–1933 : des millions de morts).</p>
+      <p>La Grande Terreur (1936–1938) vise à éliminer tous les rivaux potentiels : des millions de Soviétiques sont arrêtés, déportés dans les camps du Goulag ou fusillés. Le culte de la personnalité de Staline atteint des sommets : son portrait est partout, on lui voue une vénération quasi religieuse.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Collectivisation</span>
+        <span class="notion">Plan quinquennal</span>
+        <span class="notion">Holodomor</span>
+        <span class="notion">Grande Terreur</span>
+        <span class="notion">Culte de la personnalité</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================ -->
+  <!-- GUERRE FROIDE -->
+  <!-- ================================================ -->
+  <section class="chapter" id="gf" role="tabpanel">
+    <div class="chapter-header">
+      <span class="badge">1947–1991</span>
+      <h2>La Guerre froide</h2>
+      <p class="period">L'affrontement indirect entre les États-Unis et l'URSS</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">⚡</span>
+        I. Un monde bipolaire (1947–1962)
+      </div>
+      <p>Dès la fin de la Seconde Guerre mondiale, l'alliance entre les États-Unis et l'URSS se brise. Deux blocs s'affrontent : le bloc occidental (États-Unis, démocraties libérales, économie de marché) et le bloc communiste (URSS, démocraties populaires d'Europe de l'Est). La guerre froide désigne cet affrontement indirect : les deux superpuissances ne se combattent jamais directement, pour éviter la guerre nucléaire.</p>
+      <p>Les premières crises sont violentes : le blocus de Berlin (1948–1949), la guerre de Corée (1950–1953), puis la crise de Cuba (1962), moment le plus dangereux de la guerre froide, où le monde frôle la guerre nucléaire.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Bipolarisation</span>
+        <span class="notion">OTAN</span>
+        <span class="notion">Pacte de Varsovie</span>
+        <span class="notion">Rideau de fer</span>
+        <span class="notion">Crise de Cuba</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🕊️</span>
+        II. La coexistence pacifique et la détente (1962–1975)
+      </div>
+      <p>Après la peur de 1962, les deux superpuissances cherchent à mieux gérer leur rivalité. C'est la période de la « coexistence pacifique », puis de la détente : des accords sont signés pour limiter les armements nucléaires (SALT I, 1972). Le téléphone rouge est installé entre Washington et Moscou.</p>
+      <p>Mais la compétition continue sur d'autres terrains : la course à l'espace (Spoutnik 1957, Gagarine 1961, Apollo 1969), l'influence dans les pays du tiers-monde (Asie, Afrique, Amérique latine), les Jeux olympiques.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Coexistence pacifique</span>
+        <span class="notion">Détente</span>
+        <span class="notion">SALT</span>
+        <span class="notion">Course à l'espace</span>
+        <span class="notion">Tiers-monde</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🏳️</span>
+        III. La fin de la guerre froide (1975–1991)
+      </div>
+      <p>À partir des années 1980, l'URSS s'affaiblit : son économie stagne, la guerre en Afghanistan (1979–1989) est un désastre, et les peuples d'Europe de l'Est contestent le régime communiste. Gorbatchev tente des réformes (glasnost, perestroïka) mais il est dépassé par les événements.</p>
+      <p>En 1989, le mur de Berlin tombe, symbole de la fin de la division de l'Europe. En 1991, l'URSS se dissout : la guerre froide s'achève avec la victoire du modèle occidental. Les États-Unis deviennent la seule superpuissance mondiale.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Mur de Berlin</span>
+        <span class="notion">Perestroïka</span>
+        <span class="notion">Glasnost</span>
+        <span class="notion">Chute de l'URSS</span>
+        <span class="notion">Hyperpuissance</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================ -->
+  <!-- VICHY -->
+  <!-- ================================================ -->
+  <section class="chapter" id="vichy" role="tabpanel">
+    <div class="chapter-header">
+      <span class="badge">1940–1944</span>
+      <h2>Le régime de Vichy</h2>
+      <p class="period">La France sous l'occupation allemande et la collaboration</p>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🏛️</span>
+        I. La naissance du régime (juin–juillet 1940)
+      </div>
+      <p>Après la défaite militaire de juin 1940, la France signe l'armistice avec l'Allemagne le 22 juin. Le pays est divisé en deux zones : le nord (zone occupée par les Allemands) et le sud (zone libre). Le 10 juillet 1940, les parlementaires votent les pleins pouvoirs au maréchal Pétain, héros de la Grande Guerre.</p>
+      <p>Pétain proclame la fin de la République et l'avènement de « l'État français ». La devise républicaine « Liberté, Égalité, Fraternité » est remplacée par « Travail, Famille, Patrie ». C'est un régime autoritaire qui supprime les libertés fondamentales et dissout les partis politiques.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Armistice juin 1940</span>
+        <span class="notion">Zone libre / occupée</span>
+        <span class="notion">Pétain</span>
+        <span class="notion">État français</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">🤝</span>
+        II. La collaboration et l'antisémitisme d'État
+      </div>
+      <p>Pétain choisit la politique de collaboration avec l'occupant nazi, symbolisée par la poignée de main avec Hitler à Montoire (octobre 1940). Vichy livre des travailleurs français à l'Allemagne (STO : Service du Travail Obligatoire) et fournit des renseignements contre les résistants.</p>
+      <p>Le régime de Vichy adopte de lui-même un statut des Juifs (octobre 1940), sans attendre les ordres allemands : les Juifs sont exclus de nombreuses professions et de la vie publique. En juillet 1942, la police française organise la rafle du Vél' d'Hiv' : 13 000 Juifs sont arrêtés à Paris et déportés vers les camps d'extermination.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Collaboration</span>
+        <span class="notion">STO</span>
+        <span class="notion">Statut des Juifs</span>
+        <span class="notion">Rafle du Vél' d'Hiv'</span>
+        <span class="notion">Déportation</span>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">
+        <span class="block-icon">⚔️</span>
+        III. La Résistance et la Libération
+      </div>
+      <p>Face à Vichy, des Français choisissent de résister. De Gaulle lance son appel du 18 juin 1940 depuis Londres et organise la France libre. En France même, des réseaux clandestins se forment : ils collectent des renseignements, sabotent les lignes ennemies et cachent des Juifs et des résistants.</p>
+      <p>Après le débarquement en Normandie (6 juin 1944), la France est progressivement libérée. Paris est libéré le 25 août 1944. Le régime de Vichy s'effondre. À la Libération, une épuration judiciaire vise les collaborateurs. Pétain est condamné à mort, peine commuée en détention à vie.</p>
+      <div class="notions-row">
+        <span class="notions-label">Notions clés</span>
+        <span class="notion">Appel du 18 juin</span>
+        <span class="notion">France libre</span>
+        <span class="notion">Résistance</span>
+        <span class="notion">Débarquement</span>
+        <span class="notion">Épuration</span>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /wrapper -->
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.chapter').forEach(function(c) {
+      c.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(function(b) {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+  }
+</script>
+
+</body>
+</html>
